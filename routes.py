@@ -1,8 +1,15 @@
 import os
-
+from typing import List
 from fastapi import FastAPI, APIRouter, Request
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel
+
+
+class WaitlistRequest(BaseModel):
+    name: str
+    email: str
+    tracking_focus: List[str]
 
 
 def create_app(static_dir: str) -> FastAPI:
@@ -11,6 +18,27 @@ def create_app(static_dir: str) -> FastAPI:
     @api.get("/health")
     def health():
         return {"ok": True}
+
+    @api.post("/waitlist")
+    async def join_waitlist(payload: WaitlistRequest):
+        # Log waitlist details to stdout for developer inspectability
+        print(f"[WAITLIST SIGNUP] Name: {payload.name} | Email: {payload.email} | Tracking: {', '.join(payload.tracking_focus)}")
+        
+        # TODO: Connect waitlist form submission to Supabase.
+        # Database table schema suggestion:
+        # table: waitlist
+        # columns:
+        #  - id: SERIAL PRIMARY KEY / UUID
+        #  - name: VARCHAR(255)
+        #  - email: VARCHAR(255) UNIQUE
+        #  - tracking_focus: TEXT[] / JSONB
+        #  - created_at: TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP
+        
+        return {
+            "success": True,
+            "message": "You're on the list. We'll be in touch as early access opens.",
+            "name": payload.name
+        }
 
     app = FastAPI()
     app.include_router(api, prefix="/api")

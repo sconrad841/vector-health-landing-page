@@ -1,7 +1,7 @@
 [project]
-name = "react-app"
-version = "0.1.0"
-description = "React App with FastAPI Backend"
+name = "vector-health-landing-page"
+version = "1.0.0"
+description = "Vector Health Landing Page - FastAPI Backend"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
